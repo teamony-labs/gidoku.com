@@ -9,6 +9,7 @@ interface AvatarMenuProps {
 export default function AvatarMenu({ avatarUrl, name, showLogout = true }: AvatarMenuProps) {
   const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -17,8 +18,18 @@ export default function AvatarMenu({ avatarUrl, name, showLogout = true }: Avata
         setIsOpen(false);
       }
     };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setIsOpen(false);
+        triggerRef.current?.focus();
+      }
+    };
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
   }, [isOpen]);
 
   const initials = name
@@ -43,10 +54,12 @@ export default function AvatarMenu({ avatarUrl, name, showLogout = true }: Avata
   return (
     <div ref={menuRef} class="relative">
       <button
+        ref={triggerRef}
         type="button"
         onClick={() => setIsOpen(!isOpen)}
         class="rounded-full focus:outline-none focus:ring-2 focus:ring-zinc-300 transition-opacity"
         aria-label="ユーザーメニュー"
+        aria-expanded={isOpen}
       >
         {avatarUrl ? (
           <img src={avatarUrl} alt={name} class="w-10 h-10 rounded-full object-cover" />
