@@ -1,6 +1,5 @@
 import type { FC } from "hono/jsx";
 import type { User } from "../../types/database";
-import { Avatar } from "../ui/Avatar";
 import AvatarMenu from "../../islands/mobile/AvatarMenu";
 
 interface HeaderProps {
@@ -16,12 +15,7 @@ export const Header: FC<HeaderProps> = ({ user }) => {
             <div class="text-right hidden sm:block">
               <span class="text-sm font-bold text-zinc-900">{user.name}</span>
             </div>
-            <div class="hidden md:block">
-              <Avatar src={user.avatar_url} alt={user.name} size="md" />
-            </div>
-            <div class="md:hidden">
-              <AvatarMenu avatarUrl={user.avatar_url} name={user.name} />
-            </div>
+            <AvatarMenu avatarUrl={user.avatar_url} name={user.name} />
           </div>
         ) : (
           <a
