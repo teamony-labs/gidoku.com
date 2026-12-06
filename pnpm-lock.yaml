@@ -10,7 +10,7 @@ importers:
     dependencies:
       '@lordicon/element':
         specifier: ^2.0.1
-        version: 2.0.1
+        version: 2.3.1
       arktype:
         specifier: ^2.0.0-rc.19
         version: 2.1.28
@@ -1072,11 +1072,11 @@ packages:
   '@jridgewell/trace-mapping@0.3.9':
     resolution: {integrity: sha512-3Belt6tdc8bPgAtbcmdtNJlirVoTmEb5e2gC94PnkwEW9jI6CAHUeoG85tjWP5WquqfavoMtMwiG4P926ZKKuQ==}
 
-  '@lordicon/element@2.0.1':
-    resolution: {integrity: sha512-jPW7NauDi6QoLEMHZRu9Za/08wsQEC5grV7yo7QBzQZCtmTbAf78pIiK/bWtsbkClfyetpeozRK+Fr8DS1UVEA==}
+  '@lordicon/element@2.3.1':
+    resolution: {integrity: sha512-thmlosWLpOy+et/4Eu+0fM09u6gEn7ToQ+fBi7r/mS1F5N020yQJJEoUZJQ6RdZVloVSIlfOSxZgdE8GKu+GxQ==}
 
-  '@lordicon/web@1.0.0':
-    resolution: {integrity: sha512-ffFZGtMpAJiYjFYiWOoPMCZt5Toacu7cvycC9yk8wDhc5WtXxnzhjaxHlZ3qM5PLYJlAF2dYeIUqcJCkH2f+dw==}
+  '@lordicon/web@1.2.1':
+    resolution: {integrity: sha512-16djHCP6w6+y5WuCEl6D3I2tZhzLqcVhdSR8jynzxIrF384t0RTL2zNYEZhjCjNbw5taN0pbdqlqH8vJ1+spQg==}
 
   '@oxfmt/binding-android-arm-eabi@0.55.0':
     resolution: {integrity: sha512-+rFDOqQe5LOWgxrAJaZgLRudr6GQm0wGI6gtu7vVkrdLGjNMUSGbAlaCr8j7F2H2Er97vYQCU8WDb30onqMM1g==}
@@ -3094,11 +3094,11 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.5.5
 
-  '@lordicon/element@2.0.1':
+  '@lordicon/element@2.3.1':
     dependencies:
-      '@lordicon/web': 1.0.0
+      '@lordicon/web': 1.2.1
 
-  '@lordicon/web@1.0.0': {}
+  '@lordicon/web@1.2.1': {}
 
   '@oxfmt/binding-android-arm-eabi@0.55.0':
     optional: true
