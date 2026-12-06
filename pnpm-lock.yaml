@@ -34,8 +34,8 @@ importers:
         specifier: ^1.3.0
         version: 1.11.1(hono@4.10.7)
       '@hono/vite-dev-server':
-        specifier: ^0.18.2
-        version: 0.18.3(hono@4.10.7)(miniflare@4.20260114.0)(wrangler@4.170.0(@cloudflare/workers-types@4.20260702.1)(@types/node@24.10.2)(vitest@3.2.7(@types/node@24.10.2)(jiti@2.6.1)(lightningcss@1.30.2)(supports-color@10.2.2)(tsx@4.21.0)))
+        specifier: ^0.26.0
+        version: 0.26.1(hono@4.10.7)(miniflare@4.20260114.0)(wrangler@4.170.0(@cloudflare/workers-types@4.20260702.1)(@types/node@24.10.2)(vitest@3.2.7(@types/node@24.10.2)(jiti@2.6.1)(lightningcss@1.30.2)(supports-color@10.2.2)(tsx@4.21.0)))
       '@tailwindcss/vite':
         specifier: ^4.0.9
         version: 4.1.17(vite@6.4.6(@types/node@24.10.2)(jiti@2.6.1)(lightningcss@1.30.2)(tsx@4.21.0))
@@ -722,20 +722,14 @@ packages:
     peerDependencies:
       hono: ^4
 
-  '@hono/node-server@1.19.7':
-    resolution: {integrity: sha512-vUcD0uauS7EU2caukW8z5lJKtoGMokxNbJtBiwHgpqxEXokaHCBkQUmCHhjFB1VUTWdqj25QoMkMKzgjq+uhrw==}
-    engines: {node: '>=18.14.1'}
-    peerDependencies:
-      hono: ^4
-
   '@hono/vite-build@1.11.1':
     resolution: {integrity: sha512-EQJmFL7G+71MXZQ/mmywNl4qW6DSyjTdC30cq7mlDS451a1/jE86old0M2DCWzNGCO50sv7CzQDYkz4L5dq5VQ==}
     engines: {node: '>=18.14.1'}
     peerDependencies:
       hono: '*'
 
-  '@hono/vite-dev-server@0.18.3':
-    resolution: {integrity: sha512-JztypLmq6qtQ3OAcz5vDzwXYBBymLztSbfDuNf4XTWkfppLjf6DHvYHtQZ5idOfNhUzdnbYY7/6QAKlVk6G3QQ==}
+  '@hono/vite-dev-server@0.25.3':
+    resolution: {integrity: sha512-w3uQ0KQF0i/SDcJ6+d5njEFTr6pbolajrt/GxV0pliYL+4ywiBqiOFRWSpwW3mTuZ80boww7+ZxJTGTBIzyBQg==}
     engines: {node: '>=18.14.1'}
     peerDependencies:
       hono: '*'
@@ -747,8 +741,8 @@ packages:
       wrangler:
         optional: true
 
-  '@hono/vite-dev-server@0.25.3':
-    resolution: {integrity: sha512-w3uQ0KQF0i/SDcJ6+d5njEFTr6pbolajrt/GxV0pliYL+4ywiBqiOFRWSpwW3mTuZ80boww7+ZxJTGTBIzyBQg==}
+  '@hono/vite-dev-server@0.26.1':
+    resolution: {integrity: sha512-OlcWoXjNogKiJhVwV/ftMK87UcsJmIBfmImSdI4e8to/ZdwNHrW9ddKw2OGHjXI5/uS2RaZr+2y+l8T9VFbCmw==}
     engines: {node: '>=18.14.1'}
     peerDependencies:
       hono: '*'
@@ -2852,24 +2846,20 @@ snapshots:
     dependencies:
       hono: 4.10.7
 
-  '@hono/node-server@1.19.7(hono@4.10.7)':
-    dependencies:
-      hono: 4.10.7
-
   '@hono/vite-build@1.11.1(hono@4.10.7)':
     dependencies:
       hono: 4.10.7
 
-  '@hono/vite-dev-server@0.18.3(hono@4.10.7)(miniflare@4.20260114.0)(wrangler@4.170.0(@cloudflare/workers-types@4.20260702.1)(@types/node@24.10.2)(vitest@3.2.7(@types/node@24.10.2)(jiti@2.6.1)(lightningcss@1.30.2)(supports-color@10.2.2)(tsx@4.21.0)))':
+  '@hono/vite-dev-server@0.25.3(hono@4.10.7)(miniflare@4.20260114.0)(wrangler@4.170.0(@cloudflare/workers-types@4.20260702.1)(@types/node@24.10.2)(vitest@3.2.7(@types/node@24.10.2)(jiti@2.6.1)(lightningcss@1.30.2)(supports-color@10.2.2)(tsx@4.21.0)))':
     dependencies:
-      '@hono/node-server': 1.19.7(hono@4.10.7)
+      '@hono/node-server': 1.19.19(hono@4.10.7)
       hono: 4.10.7
       minimatch: 9.0.5
     optionalDependencies:
       miniflare: 4.20260114.0
       wrangler: 4.170.0(@cloudflare/workers-types@4.20260702.1)(@types/node@24.10.2)(vitest@3.2.7(@types/node@24.10.2)(jiti@2.6.1)(lightningcss@1.30.2)(supports-color@10.2.2)(tsx@4.21.0))
 
-  '@hono/vite-dev-server@0.25.3(hono@4.10.7)(miniflare@4.20260114.0)(wrangler@4.170.0(@cloudflare/workers-types@4.20260702.1)(@types/node@24.10.2)(vitest@3.2.7(@types/node@24.10.2)(jiti@2.6.1)(lightningcss@1.30.2)(supports-color@10.2.2)(tsx@4.21.0)))':
+  '@hono/vite-dev-server@0.26.1(hono@4.10.7)(miniflare@4.20260114.0)(wrangler@4.170.0(@cloudflare/workers-types@4.20260702.1)(@types/node@24.10.2)(vitest@3.2.7(@types/node@24.10.2)(jiti@2.6.1)(lightningcss@1.30.2)(supports-color@10.2.2)(tsx@4.21.0)))':
     dependencies:
       '@hono/node-server': 1.19.19(hono@4.10.7)
       hono: 4.10.7
