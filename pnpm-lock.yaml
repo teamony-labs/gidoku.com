@@ -32,7 +32,7 @@ importers:
         version: 4.20260702.1
       '@hono/vite-build':
         specifier: ^1.3.0
-        version: 1.12.0(hono@4.13.24)
+        version: 1.13.0(hono@4.13.24)
       '@hono/vite-dev-server':
         specifier: ^0.26.0
         version: 0.26.1(hono@4.13.24)(miniflare@4.20260114.0)(wrangler@4.171.1(@cloudflare/workers-types@4.20260702.1)(@types/node@24.19.4)(vitest@3.2.7(@types/node@24.19.4)(jiti@2.7.0)(lightningcss@1.33.0)(supports-color@10.2.2)(tsx@4.23.15)))
@@ -722,8 +722,8 @@ packages:
     peerDependencies:
       hono: ^4
 
-  '@hono/vite-build@1.12.0':
-    resolution: {integrity: sha512-tcCrlU28wb3ioLtJRdkKW8wU4XGiW9jtp9XTKXT9dSq4IYW95lckJx+N1jlBtgkI1oaCd34pZ6T0c56bil8Jtg==}
+  '@hono/vite-build@1.13.0':
+    resolution: {integrity: sha512-L7mRCcB7e4nLZwXwyYMRok7H3NS4CKBPq3f2XsyDi2XpdDx5Sjlmc0lXVWI58BdPcbSq7ZcnMRS9SRDg+A2Ytw==}
     engines: {node: '>=18.14.1'}
     peerDependencies:
       hono: '*'
@@ -2872,7 +2872,7 @@ snapshots:
     dependencies:
       hono: 4.13.24
 
-  '@hono/vite-build@1.12.0(hono@4.13.24)':
+  '@hono/vite-build@1.13.0(hono@4.13.24)':
     dependencies:
       hono: 4.13.24
 
