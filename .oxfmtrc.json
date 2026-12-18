@@ -11,7 +11,7 @@
     ".wrangler/**",
     ".codex/**",
     ".claude/**",
-    "worker-configuration.d.ts",
+    ".cloudflare/**",
     "pnpm-lock.yaml",
     "*.md",
     "public/icons/**",

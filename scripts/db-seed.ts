@@ -63,6 +63,10 @@ console.log("cat > migrations/seed.sql << 'EOF'");
 console.log(seedSQL);
 console.log("EOF\n");
 console.log("# ローカルで実行");
-console.log("wrangler d1 execute gidoku-db --local --file=migrations/seed.sql\n");
+console.log(
+  'pnpm exec cf d1 raw 49c64334-1ca7-4841-9b35-9d5a33ec2cd4 --local --sql="$(cat migrations/seed.sql)"\n',
+);
 console.log("# 本番で実行（注意！）");
-console.log("wrangler d1 execute gidoku-db --file=migrations/seed.sql\n");
+console.log(
+  'pnpm exec cf d1 raw 49c64334-1ca7-4841-9b35-9d5a33ec2cd4 --sql="$(cat migrations/seed.sql)"\n',
+);
