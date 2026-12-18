@@ -57,8 +57,6 @@ export default defineConfig(({ mode }) => {
       compatibilityDate: "2025-12-09",
       compatibilityFlags: ["nodejs_compat"],
       entrypoint,
-      // staging は Cloudflare Access の内側（staging.gidoku.com）からだけ見られるようにする。
-      // workers.dev や Preview URL は Access を通らないため閉じる
       workersDev: stage !== "staging",
       previewUrls: stage !== "staging",
       domains: stage === "staging" ? ["staging.gidoku.com"] : undefined,
