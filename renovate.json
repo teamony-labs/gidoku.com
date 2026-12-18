@@ -11,7 +11,7 @@
   "packageRules": [
     {
       "description": "Group Cloudflare deployment tooling into a single PR",
-      "matchPackageNames": ["wrangler", "@cloudflare/workers-types"],
+      "matchPackageNames": ["cf", "@cloudflare/vite-plugin", "@cloudflare/vitest-plugin"],
       "groupName": "cloudflare tooling"
     }
   ]
