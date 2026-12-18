@@ -8,5 +8,5 @@
     "pedantic": "off",
     "nursery": "off"
   },
-  "ignorePatterns": ["node_modules/**", "dist/**", ".wrangler/**", "worker-configuration.d.ts"]
+  "ignorePatterns": ["node_modules/**", "dist/**", ".wrangler/**", ".cloudflare/**"]
 }

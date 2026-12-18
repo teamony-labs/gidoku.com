@@ -31,8 +31,9 @@ function generateMigrationCommands(): string[] {
 
   migrations.forEach((migration) => {
     console.log(`📄 Migration: ${migration.name}`);
-    commands.push(`wrangler d1 execute gidoku-db --local --file=migrations/${migration.name}`);
   });
+  // ローカルは適用済みのマイグレーションを記録しながら未適用分だけを実行する
+  commands.push("pnpm run db:migrate:local");
 
   return commands;
 }
@@ -43,23 +44,17 @@ function generateMigrationCommands(): string[] {
 function printSetupInstructions() {
   console.log("🚀 Gidoku Database Setup\n");
 
-  console.log("Step 1: D1データベースを作成");
+  console.log("Step 1: D1データベースを作成（本番用のみ）");
   console.log("----------------------------------------");
-  console.log("# ローカル開発用");
-  console.log("wrangler d1 create gidoku-db --local\n");
-  console.log("# 本番用");
-  console.log("wrangler d1 create gidoku-db\n");
+  console.log("# ローカル開発用は不要（.cloudflare/state に自動で作成される）");
+  console.log("pnpm exec cf d1 create gidoku-db\n");
 
-  console.log("Step 2: wrangler.jsonc に設定を追加");
+  console.log("Step 2: cloudflare.config.ts に設定を追加");
   console.log("----------------------------------------");
-  console.log(`{
-  "d1_databases": [
-    {
-      "binding": "DB",
-      "database_name": "gidoku-db",
-      "database_id": "<本番用のID>"
-    }
-  ]
+  console.log(`worker: {
+  env: {
+    DB: bindings.d1({ id: "<本番用のID>", name: "gidoku-db" }),
+  },
 }\n`);
 
   console.log("Step 3: マイグレーションを実行");
