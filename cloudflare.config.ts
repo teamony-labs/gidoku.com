@@ -57,8 +57,8 @@ export default defineConfig(({ mode }) => {
       compatibilityDate: "2025-12-09",
       compatibilityFlags: ["nodejs_compat"],
       entrypoint,
-      // wrangler の既定（workers_dev: true）を維持する
-      workersDev: true,
+      workersDev: stage !== "staging",
+      previewUrls: stage !== "staging",
       domains: stage === "staging" ? ["staging.gidoku.com"] : undefined,
       observability: {
         enabled: true,
