@@ -49,6 +49,7 @@ describe("Public Profile Service", () => {
       authors: ["Reading Author"],
       status: "reading",
     });
+    expect("id" in result.readingBooks[0]).toBe(false);
     expect(result.unreadBooks).toHaveLength(1);
     expect(result.unreadBooks[0].title).toBe("Unread Book");
     expect(result.completedBooks).toHaveLength(1);

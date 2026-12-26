@@ -4,7 +4,6 @@ import { BookCover } from "../components/book/BookCover";
 import { Card, CardBody } from "../components/ui/Card";
 
 interface BookListItem {
-  id: string;
   title: string;
   authors: string[];
   thumbnailUrl: string | null;

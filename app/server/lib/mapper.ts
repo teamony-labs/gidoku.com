@@ -84,7 +84,6 @@ export function toBookDto(book: Book): BookDto {
  */
 export function toPublicBookDto(book: Book): PublicBookDto {
   return {
-    id: book.id,
     title: book.title,
     authors: JSON.parse(book.authors),
     publisher: book.publisher,

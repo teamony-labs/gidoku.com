@@ -28,7 +28,6 @@ const publicProfileBookListLimits = {
 } satisfies PublicProfileBookListLimits;
 
 export interface PublicProfileBookListItem {
-  id: string;
   title: string;
   authors: string[];
   publisher: string | null;
@@ -51,7 +50,6 @@ function isPublicProfileBookStatus(status: BookStatus): status is PublicProfileB
 
 function toPublicProfileBookListItem(book: Book): PublicProfileBookListItem {
   return {
-    id: book.id,
     title: book.title,
     authors: JSON.parse(book.authors) as string[],
     publisher: book.publisher,
