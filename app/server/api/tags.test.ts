@@ -144,6 +144,42 @@ describe("Tags API Integration", () => {
       expect(body.data).toHaveLength(1);
     });
 
+    it("should not return tags for another user's book", async () => {
+      const otherUser = await createTestUser(env.DB, {
+        username: "other_user",
+        email: "other@example.com",
+      });
+      const otherBook = await createTestBook(env.DB, otherUser.id);
+      const otherTag = await createTestTag(env.DB, otherUser.id, "SecretTag");
+      await env.DB.prepare("INSERT INTO book_tags (book_id, tag_id) VALUES (?, ?)")
+        .bind(otherBook.id, otherTag.id)
+        .run();
+
+      const res = await api.request(
+        `/tags/books/${otherBook.id}`,
+        {
+          headers: { Cookie: `session_id=${sessionId}` },
+        },
+        env,
+      );
+
+      expect(res.status).toBe(404);
+      const body = (await res.json()) as { success: boolean };
+      expect(body.success).toBe(false);
+    });
+
+    it("should return 404 for a non-existent book", async () => {
+      const res = await api.request(
+        "/tags/books/00000000-0000-4000-8000-000000000000",
+        {
+          headers: { Cookie: `session_id=${sessionId}` },
+        },
+        env,
+      );
+
+      expect(res.status).toBe(404);
+    });
+
     it("should add a tag to a book", async () => {
       const book = await createTestBook(env.DB, userId);
       const tag = await createTestTag(env.DB, userId, "NewTag");
