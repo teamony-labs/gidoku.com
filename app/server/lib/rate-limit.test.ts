@@ -112,4 +112,31 @@ describe("rateLimiter middleware", () => {
 
     expect(limit).toHaveBeenCalledWith({ key: "ip:1.1.1.1" });
   });
+
+  it("should ignore client-controlled forwarding headers when CF-Connecting-IP is absent", async () => {
+    const limit = vi.fn<RateLimit["limit"]>().mockResolvedValue({ success: true });
+    const app = new Hono<HonoContext>();
+    app.use(
+      "*",
+      rateLimiter({
+        binding: "API_RATE_LIMITER",
+        limit: 60,
+        period: 60,
+      }),
+    );
+    app.get("/limited", (c) => c.json({ ok: true }));
+
+    await app.request(
+      "/limited",
+      {
+        headers: {
+          "X-Forwarded-For": "203.0.113.1",
+          "X-Real-IP": "203.0.113.2",
+        },
+      },
+      { ...env, API_RATE_LIMITER: { limit } },
+    );
+
+    expect(limit).toHaveBeenCalledWith({ key: "ip:unknown" });
+  });
 });
