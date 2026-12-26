@@ -17,6 +17,17 @@ const app = new Hono<HonoContext>();
 // 認証エンドポイントにRate Limiting適用
 app.use("*", authRateLimiter);
 
+const OAUTH_STATE_COOKIE = "oauth_state";
+const OAUTH_STATE_TTL = 600;
+
+const OAUTH_STATE_COOKIE_OPTIONS = {
+  httpOnly: true,
+  secure: true,
+  sameSite: "Lax" as const,
+  path: "/api/auth",
+  maxAge: OAUTH_STATE_TTL,
+};
+
 /**
  * ログアウト
  * POST /api/auth/logout
@@ -58,8 +69,12 @@ app.get("/:provider", validator("param", oauthProviderParamSchema), async (c) =>
 
   // stateをセッションに保存（CSRF対策）
   await c.env.KV.put(`oauth_state:${state}`, provider, {
-    expirationTtl: 600,
+    expirationTtl: OAUTH_STATE_TTL,
   });
+
+  // stateをブラウザのCookieにも紐付け、コールバック時に同一ブラウザからの
+  // リクエストであることを検証する（ログインCSRF / セッション固定化対策）
+  setCookie(c, OAUTH_STATE_COOKIE, state, OAUTH_STATE_COOKIE_OPTIONS);
 
   const authUrl = oauthService.getAuthUrl(provider, state, c.env);
 
@@ -82,11 +97,20 @@ app.get(
     const { code, state } = getValidated<OAuthCallbackInput>(c, "query");
 
     // state検証（CSRF対策）
+    // 1. KVに保存されたstateか（サーバー発行のstateであること）
     const savedProvider = await c.env.KV.get(`oauth_state:${state}`);
     if (savedProvider !== provider) {
       return errorResponse(c, "Invalid state", "INVALID_STATE", 400);
     }
+
+    // 2. 同一ブラウザが開始したフローか（Cookieに紐付いたstateと一致すること）
+    const cookieState = getCookie(c, OAUTH_STATE_COOKIE);
+    if (!cookieState || cookieState !== state) {
+      return errorResponse(c, "Invalid state", "INVALID_STATE", 400);
+    }
+
     await c.env.KV.delete(`oauth_state:${state}`);
+    deleteCookie(c, OAUTH_STATE_COOKIE, { path: "/api/auth" });
 
     try {
       // アクセストークン取得
