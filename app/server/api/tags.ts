@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 import type { HonoContext } from "../../types/env";
-import { tagRepo, bookTagRepo } from "../db/repositories";
+import { tagRepo, bookTagRepo, bookRepo } from "../db/repositories";
 import { authMiddleware } from "../lib/auth";
 import { validator, getValidated } from "../lib/validator";
 import {
@@ -108,8 +108,12 @@ app.delete("/books/:bookId/:tagId", async (c) => {
  * 書籍のタグ一覧取得
  * GET /api/tags/books/:bookId
  */
-app.get("/books/:bookId", async (c) => {
-  const bookId = c.req.param("bookId");
+app.get("/books/:bookId", validator("param", bookIdParamSchema), async (c) => {
+  const userId = c.get("userId");
+  const { bookId } = getValidated<{ bookId: string }>(c, "param");
+
+  // 書籍の所有権チェック（他ユーザーの書籍のタグを取得できないようにする）
+  await bookRepo.findById(c.env.DB, bookId, userId);
 
   const tags = await bookTagRepo.findTagsByBookId(c.env.DB, bookId);
 
