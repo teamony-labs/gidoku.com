@@ -124,6 +124,7 @@ describe("Users API Integration", () => {
     expect(body.data.username).toBe(user.username);
     expect("email" in body.data).toBe(false);
     expect("provider" in body.data).toBe(false);
+    expect("id" in body.data).toBe(false);
   });
 
   it("should return unread, reading, and completed books for public profile", async () => {
@@ -149,6 +150,7 @@ describe("Users API Integration", () => {
       "unread",
     ]);
     expect(body.data.every((book) => book.memo === null)).toBe(true);
+    expect(body.data.every((book) => !("id" in book))).toBe(true);
     expect(body.data.every((book) => !("userId" in book))).toBe(true);
     expect(body.data.every((book) => !("rakutenBooksId" in book))).toBe(true);
     expect(body.data.every((book) => !("rakutenAffiliateUrl" in book))).toBe(true);
