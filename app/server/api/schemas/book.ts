@@ -1,4 +1,10 @@
-import { type } from "arktype";
+import { regex, type } from "arktype";
+
+/**
+ * 楽天アフィリエイトURLのパターン（https のみ許可）
+ * javascript: などの危険なスキームを保存・描画させない
+ */
+const httpsUrlPattern = regex("^https://\\S+$");
 
 /**
  * 書籍作成スキーマ
@@ -13,7 +19,7 @@ export const createBookSchema = type({
   "description?": "string",
   "thumbnailUrl?": "string",
   "rakutenBooksId?": "string",
-  "rakutenAffiliateUrl?": "string",
+  "rakutenAffiliateUrl?": httpsUrlPattern,
   "status?": "'unread' | 'reading' | 'completed'",
   "currentPage?": "(number % 1) >= 0",
   "memo?": "string",
@@ -32,7 +38,7 @@ export const updateBookSchema = type({
   "description?": "string",
   "thumbnailUrl?": "string",
   "rakutenBooksId?": "string",
-  "rakutenAffiliateUrl?": "string",
+  "rakutenAffiliateUrl?": httpsUrlPattern,
   "status?": "'unread' | 'reading' | 'completed'",
   "currentPage?": "(number % 1) >= 0",
   "memo?": "string",

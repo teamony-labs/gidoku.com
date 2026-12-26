@@ -86,7 +86,7 @@ export default createRoute(async (c) => {
                 <StatusToggle bookId={book.id} currentStatus={book.status} />
               </div>
 
-              {book.rakuten_affiliate_url && (
+              {book.rakuten_affiliate_url?.startsWith("https://") && (
                 <a
                   href={book.rakuten_affiliate_url}
                   target="_blank"

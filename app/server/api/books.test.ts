@@ -180,6 +180,52 @@ describe("Books API Integration", () => {
       expect(body.success).toBe(true);
       expect(body.data.title).toBe("New Test Book");
     });
+
+    it("should reject non-https rakutenAffiliateUrl", async () => {
+      const res = await api.request(
+        "/books",
+        {
+          method: "POST",
+          headers: {
+            Cookie: `session_id=${sessionId}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            title: "Suspicious Book",
+            authors: ["Author"],
+            rakutenAffiliateUrl: "javascript:alert(1)",
+          }),
+        },
+        env,
+      );
+
+      expect(res.status).toBe(400);
+      const body = (await res.json()) as { success: boolean };
+      expect(body.success).toBe(false);
+    });
+
+    it("should accept https rakutenAffiliateUrl", async () => {
+      const res = await api.request(
+        "/books",
+        {
+          method: "POST",
+          headers: {
+            Cookie: `session_id=${sessionId}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            title: "Affiliate Book",
+            authors: ["Author"],
+            rakutenAffiliateUrl: "https://hb.afl.rakuten.co.jp/hgc/example",
+          }),
+        },
+        env,
+      );
+
+      expect(res.status).toBe(201);
+      const body = (await res.json()) as SuccessResponse<BookDto>;
+      expect(body.data.rakutenAffiliateUrl).toBe("https://hb.afl.rakuten.co.jp/hgc/example");
+    });
   });
 
   describe("PUT /books/:id", () => {
@@ -208,6 +254,25 @@ describe("Books API Integration", () => {
       expect(body.data.title).toBe("New Title");
       expect(body.data.status).toBe("reading");
       expect(body.data.currentPage).toBe(10);
+    });
+
+    it("should reject non-https rakutenAffiliateUrl on update", async () => {
+      const book = await createTestBook(env.DB, userId);
+
+      const res = await api.request(
+        `/books/${book.id}`,
+        {
+          method: "PUT",
+          headers: {
+            Cookie: `session_id=${sessionId}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ rakutenAffiliateUrl: "javascript:alert(1)" }),
+        },
+        env,
+      );
+
+      expect(res.status).toBe(400);
     });
   });
 

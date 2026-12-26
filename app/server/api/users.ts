@@ -72,7 +72,6 @@ app.get("/:username", optionalAuthMiddleware, validator("param", usernameSchema)
 
   // 公開情報のみ返す
   return successResponse(c, {
-    id: user.id,
     username: user.username,
     name: user.name,
     bio: user.bio,

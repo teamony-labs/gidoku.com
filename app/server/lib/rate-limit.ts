@@ -58,11 +58,10 @@ async function defaultKeyGenerator(c: Context<HonoContext>): Promise<string> {
     }
   }
 
-  const ip =
-    c.req.header("CF-Connecting-IP") ||
-    c.req.header("X-Forwarded-For")?.split(",")[0]?.trim() ||
-    c.req.header("X-Real-IP") ||
-    "unknown";
+  // Cloudflare Workers では CF-Connecting-IP がエッジで付与される信頼できる値。
+  // X-Forwarded-For / X-Real-IP はクライアントが自由に設定できるため、
+  // フォールバックに使うとレート制限を回避できてしまう。
+  const ip = c.req.header("CF-Connecting-IP") || "unknown";
 
   return `ip:${ip}`;
 }

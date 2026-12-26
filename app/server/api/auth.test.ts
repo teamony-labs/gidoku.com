@@ -25,6 +25,12 @@ describe("Auth API Integration", () => {
 
     const storedProvider = await env.KV.get(`oauth_state:${state}`);
     expect(storedProvider).toBe("github");
+
+    // stateはブラウザのCookieにも紐付けられる
+    const cookie = res.headers.get("Set-Cookie");
+    expect(cookie).toBeTruthy();
+    expect(cookie).toContain(`oauth_state=${state}`);
+    expect(cookie).toContain("HttpOnly");
   });
 
   it("should return 400 for invalid provider", async () => {
@@ -40,6 +46,38 @@ describe("Auth API Integration", () => {
     expect(res.status).toBe(400);
     const body = (await res.json()) as ApiResponseDto;
     expect(body.success).toBe(false);
+    expect(body.success).toBe(false);
+    if (!body.success) {
+      expect(body.error.code).toBe("INVALID_STATE");
+    }
+  });
+
+  it("should reject callback when oauth_state cookie is missing", async () => {
+    const state = "state_without_cookie";
+    await env.KV.put(`oauth_state:${state}`, "github");
+
+    const res = await api.request(`/auth/github/callback?code=123&state=${state}`, {}, env);
+    expect(res.status).toBe(400);
+    const body = (await res.json()) as ApiResponseDto;
+    expect(body.success).toBe(false);
+    if (!body.success) {
+      expect(body.error.code).toBe("INVALID_STATE");
+    }
+  });
+
+  it("should reject callback when oauth_state cookie does not match state", async () => {
+    const state = "state_from_attacker";
+    await env.KV.put(`oauth_state:${state}`, "github");
+
+    const res = await api.request(
+      `/auth/github/callback?code=123&state=${state}`,
+      {
+        headers: { Cookie: "oauth_state=victim_own_state" },
+      },
+      env,
+    );
+    expect(res.status).toBe(400);
+    const body = (await res.json()) as ApiResponseDto;
     expect(body.success).toBe(false);
     if (!body.success) {
       expect(body.error.code).toBe("INVALID_STATE");

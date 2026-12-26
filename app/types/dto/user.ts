@@ -25,7 +25,6 @@ export interface UsernameAvailabilityDto {
 }
 
 export interface PublicProfileDto {
-  id: string;
   username: string;
   name: string;
   bio: string | null;
@@ -33,7 +32,6 @@ export interface PublicProfileDto {
 }
 
 export interface PublicBookDto {
-  id: string;
   title: string;
   authors: string[];
   publisher: string | null;
